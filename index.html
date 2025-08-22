@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINETEC</title>
+    <!-- Inclui o framework Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter para o corpo do documento */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para a barra de rolagem */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        /* Oculta a barra de rolagem para navegadores baseados em WebKit */
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* Para IE e Edge */
+            scrollbar-width: none;  /* Para Firefox */
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <!-- Tela de Login (inicialmente visível) -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gray-900 bg-opacity-75">
+        <div class="bg-gray-800 p-8 md:p-12 rounded-lg shadow-2xl w-full max-w-md">
+            <!-- Logo ou título do projeto -->
+            <h1 class="text-4xl font-bold text-red-600 text-center mb-6">CINETEC</h1>
+            <h2 class="text-2xl font-semibold mb-6">Entrar</h2>
+            
+            <!-- Formulário de login -->
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email ou número de telefone" class="bg-gray-700 text-white rounded-md p-4 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-red-600">
+                <input type="password" id="password" placeholder="Senha" class="bg-gray-700 text-white rounded-md p-4 w-full mb-6 focus:outline-none focus:ring-2 focus:ring-red-600">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-md w-full transition-colors duration-300">Entrar</button>
+            </form>
+            
+            <!-- Opções adicionais de login -->
+            <div class="flex items-center justify-between mt-4 text-gray-400 text-sm">
+                <div>
+                    <input type="checkbox" id="remember-me" class="rounded mr-2 border-gray-500 bg-gray-700">
+                    <label for="remember-me">Lembrar de mim</label>
+                </div>
+                <a href="#" class="hover:underline">Precisa de ajuda?</a>
+            </div>
+            
+            <div class="mt-8 text-gray-400">
+                Novo por aqui? <a href="#" class="text-white hover:underline">Assine agora.</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Planos (inicialmente oculta) -->
+    <div id="plans-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Escolha seu plano.</h2>
+            <p class="text-gray-400 max-w-xl mx-auto">Assista a qualquer momento, em qualquer lugar. Cancele quando quiser.</p>
+        </div>
+        
+        <!-- Contêiner dos planos de assinatura -->
+        <div class="flex flex-col md:flex-row gap-6 w-full max-w-4xl">
+            <!-- Plano Básico -->
+            <div id="plan-basico" class="bg-gray-800 rounded-lg p-6 shadow-xl w-full cursor-pointer hover:bg-red-600 transition-colors duration-300">
+                <h3 class="text-2xl font-bold mb-2">Básico</h3>
+                <p class="text-4xl font-extrabold mb-4">R$25,90</p>
+                <ul class="text-gray-400 space-y-2">
+                    <li>✔️ Qualidade de vídeo padrão</li>
+                    <li>✔️ Resolução 480p</li>
+                    <li>✔️ Assista em 1 tela por vez</li>
+                    <li>✔️ Download em 1 aparelho por vez</li>
+                </ul>
+            </div>
+            
+            <!-- Plano Padrão -->
+            <div id="plan-padrao" class="bg-gray-800 rounded-lg p-6 shadow-xl w-full cursor-pointer hover:bg-red-600 transition-colors duration-300">
+                <h3 class="text-2xl font-bold mb-2">Padrão</h3>
+                <p class="text-4xl font-extrabold mb-4">R$39,90</p>
+                <ul class="text-gray-400 space-y-2">
+                    <li>✔️ Qualidade de vídeo Full HD</li>
+                    <li>✔️ Resolução 1080p</li>
+                    <li>✔️ Assista em 2 telas por vez</li>
+                    <li>✔️ Download em 2 aparelhos por vez</li>
+                </ul>
+            </div>
+            
+            <!-- Plano Premium -->
+            <div id="plan-premium" class="bg-gray-800 rounded-lg p-6 shadow-xl w-full cursor-pointer hover:bg-red-600 transition-colors duration-300">
+                <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                <p class="text-4xl font-extrabold mb-4">R$55,90</p>
+                <ul class="text-gray-400 space-y-2">
+                    <li>✔️ Qualidade de vídeo Ultra HD (4K) e HDR</li>
+                    <li>✔️ Resolução 4K + HDR</li>
+                    <li>✔️ Assista em 4 telas por vez</li>
+                    <li>✔️ Download em 6 aparelhos por vez</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button id="back-to-login" class="mt-10 text-gray-400 hover:text-white transition-colors duration-300">Voltar para a tela de login</button>
+    </div>
+
+    <!-- Tela Principal (inicialmente oculta) -->
+    <div id="main-screen" class="hidden min-h-screen p-6 md:p-10">
+        <!-- Cabeçalho com logo e navegação -->
+        <header class="flex items-center justify-between mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-red-600">CINETEC</h1>
+            <nav>
+                <ul class="flex space-x-4 text-sm md:text-base">
+                    <li><a href="#" class="hover:text-gray-400">Início</a></li>
+                    <li><a href="#" class="hover:text-gray-400">Séries</a></li>
+                    <li><a href="#" class="hover:text-gray-400">Filmes</a></li>
+                    <li><a href="#" class="hover:text-gray-400">Minha Lista</a></li>
+                    <li><a href="#" class="hover:text-gray-400" id="logout-button">Sair</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Seção de destaque -->
+        <div class="mb-12">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Destaques</h2>
+            <div class="relative w-full h-80 md:h-96 rounded-lg overflow-hidden">
+                <!-- Imagem de destaque com texto sobreposto -->
+                <img src="https://placehold.co/1200x600/1e1e1e/8a8a8a?text=Filme+em+Destaque" alt="Filme em Destaque" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6 md:p-10">
+                    <div>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-2">Título do Filme</h3>
+                        <p class="text-sm md:text-base max-w-lg text-gray-300">Breve descrição do filme em destaque. Conheça a história e assista agora!</p>
+                        <button class="bg-white text-black py-2 px-6 rounded-md font-bold mt-4 hover:bg-gray-200 transition-colors duration-300">Assistir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Novas seções de conteúdo -->
+        
+        <!-- Carrossel de Séries -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Séries Famosas</h2>
+            <div id="series-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+
+        <!-- Carrossel de Animes -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Animes</h2>
+            <div id="animes-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Carrossel de Desenhos Infantis -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Desenhos Infantis</h2>
+            <div id="kids-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+
+        <!-- Carrossel de Documentários -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Documentários</h2>
+            <div id="docs-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Carrossel de Reportagens -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Reportagens</h2>
+            <div id="news-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+
+        <!-- Carrossel de Podcasts -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4">Podcasts</h2>
+            <div id="podcasts-carousel" class="flex overflow-x-scroll gap-4 pb-4 scrollbar-hide">
+                <!-- Conteúdo populado com JavaScript -->
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- JavaScript para a funcionalidade do site -->
+    <script>
+        // Mapeia os elementos HTML para variáveis JavaScript
+        const loginScreen = document.getElementById('login-screen');
+        const plansScreen = document.getElementById('plans-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const loginForm = document.getElementById('login-form');
+        const plans = document.querySelectorAll('#plan-basico, #plan-padrao, #plan-premium');
+        const backToLoginButton = document.getElementById('back-to-login');
+        const logoutButton = document.getElementById('logout-button');
+
+        // Mapeia os carrosséis
+        const seriesCarousel = document.getElementById('series-carousel');
+        const animesCarousel = document.getElementById('animes-carousel');
+        const kidsCarousel = document.getElementById('kids-carousel');
+        const docsCarousel = document.getElementById('docs-carousel');
+        const newsCarousel = document.getElementById('news-carousel');
+        const podcastsCarousel = document.getElementById('podcasts-carousel');
+        
+        // Dados de exemplo para o carrossel de séries
+        const seriesData = [
+            { id: 1, title: 'Breaking Bad', image: 'https://placehold.co/300x450/444/fff?text=Breaking+Bad' },
+            { id: 2, title: 'Stranger Things', image: 'https://placehold.co/300x450/555/fff?text=Stranger+Things' },
+            { id: 3, title: 'Game of Thrones', image: 'https://placehold.co/300x450/666/fff?text=Game+of+Thrones' },
+            { id: 4, title: 'The Office', image: 'https://placehold.co/300x450/777/fff?text=The+Office' },
+            { id: 5, title: 'Friends', image: 'https://placehold.co/300x450/888/fff?text=Friends' },
+            { id: 6, title: 'The Mandalorian', image: 'https://placehold.co/300x450/999/fff?text=The+Mandalorian' },
+            { id: 7, title: 'House of Cards', image: 'https://placehold.co/300x450/aaa/fff?text=House+of+Cards' },
+            { id: 8, title: 'The Witcher', image: 'https://placehold.co/300x450/bbb/fff?text=The+Witcher' },
+        ];
+        
+        // Dados de exemplo para o carrossel de animes
+        const animesData = [
+            { id: 1, title: 'Naruto', image: 'https://placehold.co/300x450/50c878/fff?text=Naruto' },
+            { id: 2, title: 'Attack on Titan', image: 'https://placehold.co/300x450/ff4500/fff?text=AoT' },
+            { id: 3, title: 'One Piece', image: 'https://placehold.co/300x450/daa520/fff?text=One+Piece' },
+            { id: 4, title: 'Demon Slayer', image: 'https://placehold.co/300x450/dc143c/fff?text=Demon+Slayer' },
+            { id: 5, title: 'Jujutsu Kaisen', image: 'https://placehold.co/300x450/800080/fff?text=Jujutsu+Kaisen' },
+            { id: 6, title: 'My Hero Academia', image: 'https://placehold.co/300x450/00bfff/fff?text=MHA' },
+        ];
+        
+        // Dados de exemplo para o carrossel de desenhos infantis
+        const kidsData = [
+            { id: 1, title: 'Bob Esponja', image: 'https://placehold.co/300x450/ffd700/000?text=Bob+Esponja' },
+            { id: 2, title: 'A Turma da Mônica', image: 'https://placehold.co/300x450/008000/fff?text=Monica' },
+            { id: 3, title: 'Patrulha Canina', image: 'https://placehold.co/300x450/1e90ff/fff?text=Patrulha+Canina' },
+            { id: 4, title: 'Peppa Pig', image: 'https://placehold.co/300x450/ffc0cb/000?text=Peppa+Pig' },
+        ];
+        
+        // Dados de exemplo para o carrossel de documentários
+        const docsData = [
+            { id: 1, title: 'Nosso Planeta', image: 'https://placehold.co/300x450/8a2be2/fff?text=Nosso+Planeta' },
+            { id: 2, title: 'The Last Dance', image: 'https://placehold.co/300x450/8b4513/fff?text=The+Last+Dance' },
+            { id: 3, title: 'Fyre Festival', image: 'https://placehold.co/300x450/a0522d/fff?text=Fyre+Festival' },
+            { id: 4, title: 'A História da Internet', image: 'https://placehold.co/300x450/008080/fff?text=Internet' },
+        ];
+
+        // Dados de exemplo para o carrossel de reportagens
+        const newsData = [
+            { id: 1, title: 'Jornal Nacional', image: 'https://placehold.co/300x450/1e1e1e/fff?text=Jornal+Nacional' },
+            { id: 2, title: 'Fantástico', image: 'https://placehold.co/300x450/333/fff?text=Fantastico' },
+            { id: 3, title: 'Globo Repórter', image: 'https://placehold.co/300x450/555/fff?text=Globo+Reporter' },
+        ];
+
+        // Dados de exemplo para o carrossel de podcasts
+        const podcastsData = [
+            { id: 1, title: 'Nerdcast', image: 'https://placehold.co/300x450/9a527c/fff?text=Nerdcast' },
+            { id: 2, title: 'Podpah', image: 'https://placehold.co/300x450/663399/fff?text=Podpah' },
+            { id: 3, title: 'Flow Podcast', image: 'https://placehold.co/300x450/4682b4/fff?text=Flow+Podcast' },
+        ];
+        
+        // Adiciona um ouvinte de evento para o envio do formulário de login
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Impede o envio padrão do formulário
+            // Simula o login
+            loginScreen.classList.add('hidden'); // Oculta a tela de login
+            plansScreen.classList.remove('hidden'); // Exibe a tela de planos
+        });
+        
+        // Adiciona um ouvinte de evento para os cliques nos planos
+        plans.forEach(plan => {
+            plan.addEventListener('click', () => {
+                // Ao escolher um plano, esconde a tela de planos e mostra a tela principal
+                plansScreen.classList.add('hidden');
+                mainScreen.classList.remove('hidden');
+            });
+        });
+
+        // Adiciona um ouvinte de evento para o botão "Voltar para a tela de login"
+        backToLoginButton.addEventListener('click', () => {
+            plansScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+        });
+
+        // Adiciona um ouvinte de evento para o botão de logout
+        logoutButton.addEventListener('click', () => {
+            mainScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            // Você pode adicionar aqui a lógica para limpar a sessão, se necessário.
+        });
+        
+        // Função genérica para criar e exibir as capas de conteúdo em um carrossel
+        function renderContent(data, container) {
+            data.forEach(item => {
+                // Cria um elemento div para cada item
+                const itemDiv = document.createElement('div');
+                itemDiv.classList.add('flex-none', 'w-48', 'md:w-64', 'cursor-pointer', 'transition-transform', 'duration-300', 'hover:scale-105');
+                
+                // Adiciona a imagem e o título do item
+                itemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="rounded-lg shadow-xl w-full h-auto">
+                    <p class="text-sm md:text-base font-semibold text-center mt-2">${item.title}</p>
+                `;
+                
+                // Adiciona o item ao carrossel
+                container.appendChild(itemDiv);
+            });
+        }
+        
+        // Chama a função para renderizar o conteúdo em cada carrossel quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent(seriesData, seriesCarousel);
+            renderContent(animesData, animesCarousel);
+            renderContent(kidsData, kidsCarousel);
+            renderContent(docsData, docsCarousel);
+            renderContent(newsData, newsCarousel);
+            renderContent(podcastsData, podcastsCarousel);
+        });
+    </script>
+
+</body>
+</html>
